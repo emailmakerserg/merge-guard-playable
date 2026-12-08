@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merge Guard — playable ad demo</title>
+  <meta name="description" content="2D merge-defense playable ad on PixiJS: single HTML file, ad network adapters, size and FPS budgets." />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="device-col">
+      <div class="device" data-orientation="portrait">
+        <iframe id="playable" title="Merge Guard playable" src="play/preview/index.html" allow="autoplay"></iframe>
+      </div>
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Orientation">
+          <button data-orientation="portrait" aria-pressed="true">Portrait</button>
+          <button data-orientation="landscape" aria-pressed="false">Landscape</button>
+        </div>
+        <button id="restart">Restart</button>
+        <label class="toggle"><input id="debug" type="checkbox" /> Perf overlay</label>
+      </div>
+      <p id="events" class="events" aria-live="polite">Tap SUMMON, then drag two identical heroes together.</p>
+    </section>
+
+    <section class="info">
+      <h1>Merge Guard <span>playable ad demo · PixiJS</span></h1>
+      <p class="lead">A 30-second merge-defense playable: summon heroes onto a 5×3 board, drag two identical heroes together to merge them into a stronger one, and hold the gate against a wave and a boss. Everything — art, effects, sound — is generated in code, so each network build is a single self-contained HTML file.</p>
+
+      <h2>Builds</h2>
+      <table>
+        <thead><tr><th>Network</th><th>Single HTML</th><th>gzip</th><th>Budget</th><th></th></tr></thead>
+        <tbody id="builds"><tr><td colspan="5">Loading…</td></tr></tbody>
+      </table>
+      <p class="note">Each build ships exactly one adapter: <code>FbPlayableAd.onCTAClick()</code> for Meta, <code>ExitApi.exit()</code> for Google, <code>mraid.open()</code> with ready/viewable handling for MRAID networks (Unity Ads, AppLovin…). The build fails if a file exceeds the budget or references anything external.</p>
+
+      <h2>Under the hood</h2>
+      <ul>
+        <li><b>Vector art baked once.</b> Heroes (3 types × 4 ranks), enemies, shots and sparks are drawn with <code>Graphics</code> and baked into textures at start-up; the scene is plain sprites that Pixi batches together.</li>
+        <li><b>Zero allocations in the frame loop.</b> Enemy sprites are created for the whole wave up front; shots and sparks live in fixed-size slot pools backed by typed arrays.</li>
+        <li><b>Scripted randomness for onboarding.</b> The first two summons are always the same hero, so the merge tutorial can appear on time; after that summons are random.</li>
+        <li><b>Rules apart from rendering.</b> Board and merge rules, enemy path, wave schedule and game flow are pure modules covered by tests; the view only reports “dropped hero from cell A onto cell B”.</li>
+        <li><b>Ad lifecycle.</b> Waits for the network to be ready, pauses the ticker and audio when the ad is hidden, unlocks audio on the first tap, fits a 720×1280 logical field into any screen and orientation.</li>
+      </ul>
+
+      <p class="links">
+        <a href="play/preview/index.html?debug" target="_blank" rel="noopener">Open full screen with perf overlay</a>
+      </p>
+    </section>
+  </main>
+  <script src="showcase.js"></script>
+</body>
+</html>
