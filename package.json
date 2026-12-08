@@ -2,6 +2,7 @@
   "name": "merge-guard-playable",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "2D merge-defense playable ad on PixiJS: single HTML per ad network, size and FPS budgets",
   "scripts": {
